@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wäschefeuerwehr Gransee — Projektbuch</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pri:#1a3358;--pri-l:#2563eb;--pri-ll:#dbeafe;--pri-d:#0f1f3d;
+  --acc:#f97316;
+  --bg:#eef2ff;--surf:#fff;--brd:#e2e8f0;--brd2:#c7d2fe;
+  --txt:#1e293b;--muted:#64748b;--subtle:#94a3b8;
+  --s-offen:#dc2626;--s-offen-bg:#fee2e2;
+  --s-erl:#16a34a;--s-erl-bg:#dcfce7;
+  --s-rep:#d97706;--s-rep-bg:#fef3c7;
+  --wdi:#1d4ed8;--wdi-bg:#dbeafe;
+  --wdd:#c2410c;--wdd-bg:#ffedd5;
+  --wddi:#7c3aed;--wddi-bg:#ede9fe;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --sh2:0 4px 16px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.06);
+  --sh3:0 20px 60px rgba(0,0,0,.15),0 8px 24px rgba(0,0,0,.1);
+  --r:12px;--r2:8px
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  background:linear-gradient(135deg,#e8f0fe 0%,#f0f4ff 40%,#ede9fe 100%);
+  background-attachment:fixed;color:var(--txt);min-height:100vh}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--pri-d) 0%,var(--pri) 60%,#1e40af 100%);color:#fff;
+  padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;
+  box-shadow:0 4px 24px rgba(15,23,42,.4);position:sticky;top:0;z-index:100}
+.hbrand{display:flex;align-items:center;gap:12px}
+.hlogo{width:38px;height:38px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;backdrop-filter:blur(8px)}
+.htitle{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.hsub{font-size:10px;opacity:.55;margin-top:1px;letter-spacing:.6px;text-transform:uppercase}
+.hdate{font-size:11px;opacity:.6;text-align:right;line-height:1.7}
+
+/* MAIN */
+main{max-width:1800px;margin:0 auto;padding:20px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sc{background:#fff;border-radius:var(--r);padding:16px 20px;box-shadow:var(--sh);cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .15s;
+  border:1.5px solid transparent;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0}
+.sc.tot::before{background:linear-gradient(90deg,var(--pri-l),#818cf8)}
+.sc.off::before{background:linear-gradient(90deg,var(--s-offen),#f87171)}
+.sc.rep::before{background:linear-gradient(90deg,var(--s-rep),#fbbf24)}
+.sc.erl::before{background:linear-gradient(90deg,var(--s-erl),#4ade80)}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.sc.active{border-color:var(--pri-l);box-shadow:0 0 0 3px var(--pri-ll),var(--sh2)}
+.sl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.sv{font-size:36px;font-weight:900;line-height:1;letter-spacing:-1px}
+.sc.tot .sv{color:var(--pri-l)}.sc.off .sv{color:var(--s-offen)}.sc.rep .sv{color:var(--s-rep)}.sc.erl .sv{color:var(--s-erl)}
+.ss{font-size:11px;color:var(--muted);margin-top:5px}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sw{position:relative;flex:1;min-width:200px}
+.sw input{width:100%;padding:9px 14px 9px 38px;border:1.5px solid var(--brd);border-radius:20px;
+  font-size:13px;background:#fff;color:var(--txt);outline:none;transition:border-color .15s,box-shadow .15s;box-shadow:var(--sh)}
+.sw input:focus{border-color:var(--pri-l);box-shadow:0 0 0 3px var(--pri-ll)}
+.sico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.fg{display:flex;gap:4px;flex-wrap:wrap}
+.fb{padding:7px 14px;border:1.5px solid var(--brd);border-radius:20px;font-size:12px;font-weight:600;
+  cursor:pointer;background:#fff;color:var(--muted);transition:all .15s;white-space:nowrap;box-shadow:var(--sh)}
+.fb:hover{border-color:var(--pri-l);color:var(--pri-l);background:var(--pri-ll)}
+.fb.on{background:var(--pri-l);border-color:var(--pri-l);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.35)}
+.btn-add{padding:9px 18px;background:linear-gradient(135deg,var(--pri-l) 0%,#4f46e5 100%);
+  color:#fff;border:none;border-radius:var(--r2);font-size:13px;font-weight:700;cursor:pointer;
+  white-space:nowrap;transition:opacity .15s,transform .15s;display:flex;align-items:center;gap:6px;
+  box-shadow:0 4px 12px rgba(37,99,235,.4)}
+.btn-add:hover{opacity:.9;transform:translateY(-1px)}
+
+/* TABLE */
+.twrap{background:#fff;border-radius:var(--r);box-shadow:var(--sh2);overflow:hidden;border:1px solid var(--brd)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.twrap table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+.twrap thead th{background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);padding:11px 13px;
+  text-align:left;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;
+  color:var(--muted);border-bottom:2px solid var(--brd);white-space:nowrap;user-select:none}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:var(--pri-l);background:linear-gradient(180deg,#eff6ff 0%,#dbeafe 100%)}
+th.sortable::after{content:' ⇅';font-size:9px;opacity:.35}
+th.sa::after{content:' ▲';font-size:9px;opacity:1;color:var(--pri-l)}
+th.sd::after{content:' ▼';font-size:9px;opacity:1;color:var(--pri-l)}
+.twrap tbody tr{border-bottom:1px solid #f8fafc;transition:background .1s;cursor:pointer}
+.twrap tbody tr:hover{background:linear-gradient(180deg,#f8faff,#f0f4ff)}
+.twrap tbody tr:last-child{border-bottom:none}
+.twrap td{padding:10px 13px;vertical-align:middle}
+.twrap td.empty{text-align:center;padding:60px;color:var(--muted);font-size:14px}
+
+/* STATUS CELL */
+.status-cell{position:relative}
+.status-cell .badge{cursor:pointer;transition:opacity .12s,transform .12s}
+.status-cell .badge:hover{opacity:.82;transform:scale(1.04)}
+.smenu{position:absolute;top:calc(100% + 4px);left:0;background:#fff;border:1.5px solid var(--brd);
+  border-radius:10px;box-shadow:var(--sh3);z-index:50;min-width:140px;padding:5px;display:none}
+.smenu.open{display:block}
+.smenu-item{padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;
+  display:flex;align-items:center;gap:7px;transition:background .1s}
+.smenu-item:hover{background:#f1f5f9}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;gap:3px}
+.b-wdi{background:var(--wdi-bg);color:var(--wdi)}
+.b-wdd{background:var(--wdd-bg);color:var(--wdd)}
+.b-wddi{background:var(--wddi-bg);color:var(--wddi)}
+.b-offen{background:var(--s-offen-bg);color:var(--s-offen)}
+.b-erledigt{background:var(--s-erl-bg);color:var(--s-erl)}
+.b-reparatur{background:var(--s-rep-bg);color:var(--s-rep)}
+.b-gewerblich{background:#dcfce7;color:#166534}
+.b-privat{background:#e0e7ff;color:#3730a3}
+.b-heute{background:#fef3c7;color:#92400e;font-size:9px;padding:2px 6px}
+.b-rep{background:var(--s-rep-bg);color:var(--s-rep);font-size:10px;padding:2px 8px}
+.b-type{background:#f1f5f9;color:#475569;font-size:10px;padding:2px 7px;border-radius:20px;display:inline-block;white-space:nowrap}
+
+/* THUMBNAIL */
+.thumb{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1.5px solid var(--brd);
+  cursor:pointer;transition:transform .15s,box-shadow .15s;display:block}
+.thumb:hover{transform:scale(1.1);box-shadow:var(--sh2)}
+.tph{width:44px;height:44px;border-radius:8px;border:1.5px dashed var(--brd);display:flex;
+  align-items:center;justify-content:center;color:#cbd5e1;font-size:18px;background:#f8fafc}
+.img-count{font-size:9px;color:var(--muted);text-align:center;margin-top:2px}
+.zdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fca5a5;border:1px solid #dc2626;margin-right:2px;vertical-align:middle}
+
+/* ACTIONS */
+.acts{display:flex;gap:4px}
+.bi{width:30px;height:30px;border:1.5px solid var(--brd);border-radius:8px;background:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .15s;color:var(--muted)}
+.bi.ed:hover{background:var(--pri-ll);border-color:#93c5fd;color:var(--pri-l);transform:scale(1.06)}
+.bi.dl:hover{background:#fee2e2;border-color:#fca5a5;color:#dc2626;transform:scale(1.06)}
+
+/* OVERLAY / MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(5px);
+  z-index:200;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:900px;box-shadow:var(--sh3);margin:auto;overflow:hidden}
+.mhdr{background:linear-gradient(135deg,var(--pri-d) 0%,var(--pri) 60%,#1e40af 100%);color:#fff;
+  padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.mhdr h2{font-size:16px;font-weight:800;letter-spacing:-.2px}
+.mclose{width:32px;height:32px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;color:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.mclose:hover{background:rgba(255,255,255,.3)}
+.mbody{padding:22px 24px;max-height:calc(100vh - 160px);overflow-y:auto}
+.fsec{margin-bottom:22px}
+.ftit{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);
+  margin-bottom:13px;padding-bottom:8px;border-bottom:2px solid var(--brd);display:flex;align-items:center;gap:7px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fgrid.g2{grid-template-columns:repeat(2,1fr)}
+.fgrid.g1{grid-template-columns:1fr}
+.ff{display:flex;flex-direction:column;gap:5px}
+.ff.s2{grid-column:span 2}.ff.s3{grid-column:span 3}
+.ff label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.ff input,.ff select,.ff textarea{padding:9px 12px;border:1.5px solid var(--brd);border-radius:8px;
+  font-size:13px;color:var(--txt);outline:none;font-family:inherit;transition:border-color .15s,box-shadow .15s;background:#fff}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--pri-l);box-shadow:0 0 0 3px var(--pri-ll)}
+.ff textarea{resize:vertical;min-height:70px}
+
+/* REPAIR CHECKLIST */
+.rep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rep-cat{background:#f8fafc;border:1.5px solid var(--brd);border-radius:var(--r2);padding:13px;border-top:3px solid var(--pri-l)}
+.rep-cat:nth-child(2){border-top-color:#d97706}
+.rep-cat:nth-child(3){border-top-color:#dc2626}
+.rep-cat:nth-child(4){border-top-color:#16a34a}
+.rep-cat-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.rep-cat-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.rep-cat-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;
+  background:var(--pri-l);color:#fff;border-radius:9px;font-size:9px;font-weight:800;padding:0 5px;display:none}
+.rep-cat-cnt.vis{display:inline-flex}
+.rep-item{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.rep-item:last-child{border-bottom:none;padding-bottom:0}
+.rep-item input[type=checkbox]{width:15px;height:15px;accent-color:var(--pri-l);cursor:pointer;flex-shrink:0}
+.rep-item label{font-size:12px;color:var(--txt);cursor:pointer;flex:1;line-height:1.3}
+.rep-item input:checked + label{color:var(--pri-l);font-weight:700}
+
+/* BLANKET DIAGRAM */
+.bwrap{background:linear-gradient(135deg,#f8fafc,#f0f4ff);border:1.5px solid var(--brd2);border-radius:var(--r2);padding:16px}
+.bhint{font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px}
+.bzone{cursor:pointer;transition:fill .15s,stroke .15s,opacity .15s}
+.bzone:hover{opacity:.7}
+.bzone.mk{fill:#fca5a5 !important;stroke:#dc2626 !important;stroke-width:2px !important}
+.bleg{display:flex;gap:16px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.bli{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.bld{width:10px;height:10px;border-radius:2px}
+.bclear{font-size:11px;padding:5px 14px;border:1px solid var(--brd);border-radius:20px;background:#fff;
+  cursor:pointer;color:var(--muted);margin-top:10px;display:block;margin-left:auto;margin-right:auto;transition:all .15s}
+.bclear:hover{border-color:var(--s-offen);color:var(--s-offen)}
+
+/* UPLOAD */
+.uzone{border:2px dashed var(--brd);border-radius:var(--r2);padding:20px;text-align:center;cursor:pointer;transition:all .2s;background:#fafbfc}
+.uzone:hover,.uzone.dv{border-color:var(--pri-l);background:var(--pri-ll)}
+.uzone strong{font-size:13px}.uzone p{font-size:11px;color:var(--muted);margin-top:5px}
+.uprev{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.upi{position:relative;display:inline-block}
+.upi img{width:80px;height:80px;object-fit:cover;border-radius:8px;border:1.5px solid var(--brd);cursor:pointer;transition:transform .15s}
+.upi img:hover{transform:scale(1.05);border-color:var(--pri-l)}
+.rmi{position:absolute;top:-7px;right:-7px;width:20px;height:20px;background:#dc2626;color:#fff;border-radius:50%;border:2px solid #fff;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center}
+
+/* MODAL FOOTER */
+.mftr{padding:14px 24px;border-top:2px solid var(--brd);display:flex;justify-content:space-between;align-items:center;background:#f8fafc}
+.btn-sec{padding:9px 18px;background:#fff;color:var(--muted);border:1.5px solid var(--brd);border-radius:var(--r2);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-sec:hover{border-color:var(--muted);color:var(--txt)}
+.btn-sav{padding:10px 28px;background:linear-gradient(135deg,var(--pri-l) 0%,#4f46e5 100%);color:#fff;border:none;border-radius:var(--r2);font-size:13px;font-weight:800;cursor:pointer;transition:opacity .15s,transform .15s;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px rgba(37,99,235,.4)}
+.btn-sav:hover{opacity:.9;transform:translateY(-1px)}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.lb.open{display:flex}
+.lb img{max-width:90vw;max-height:80vh;border-radius:10px;border:2px solid rgba(255,255,255,.15)}
+.lbc{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:20px;width:40px;height:40px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.lbc:hover{background:rgba(255,255,255,.3)}
+.lbnav{display:flex;gap:10px;align-items:center}
+.lbn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:18px;width:38px;height:38px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.lbn:hover{background:rgba(255,255,255,.3)}
+.lbcnt{color:rgba(255,255,255,.6);font-size:12px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;box-shadow:var(--sh3);z-index:400;transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.ok{background:linear-gradient(135deg,#16a34a,#15803d)}
+.toast.err{background:linear-gradient(135deg,#dc2626,#b91c1c)}
+.toast.inf{background:linear-gradient(135deg,var(--pri-l),#4f46e5)}
+
+/* CONFIRM */
+.cdlg{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(5px);z-index:500;display:none;align-items:center;justify-content:center}
+.cdlg.open{display:flex}
+.cdlg-box{background:#fff;border-radius:16px;padding:28px;max-width:380px;width:90%;box-shadow:var(--sh3);text-align:center}
+.cdlg-box h3{font-size:17px;font-weight:800;margin-bottom:10px}
+.cdlg-box p{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.cdlg-btns{display:flex;gap:10px;justify-content:center}
+.btn-danger{padding:9px 22px;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;border:none;border-radius:var(--r2);font-size:13px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.btn-danger:hover{opacity:.9}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.stats{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:repeat(2,1fr)}.ff.s3{grid-column:span 2}.rep-grid{grid-template-columns:1fr}}
+@media(max-width:768px){
+  main{padding:12px}.stats{gap:8px}.sv{font-size:28px}
+  .toolbar{gap:6px}.fb{padding:6px 10px;font-size:11px}.btn-add{padding:8px 14px;font-size:12px}
+  .twrap table{font-size:12px}
+  .col-hide-m{display:none}
+}
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr 1fr}.fgrid,.fgrid.g2{grid-template-columns:1fr}.ff.s2,.ff.s3{grid-column:span 1}
+  .mbody{padding:16px}.mftr{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbrand">
+    <div class="hlogo">🔥</div>
+    <div>
+      <div class="htitle">Wäschefeuerwehr Gransee</div>
+      <div class="hsub">Digitales Projektbuch — Pferdedecken</div>
+    </div>
+  </div>
+  <div class="hdate" id="hdate"></div>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="sc tot active" id="sc-alle" onclick="setFilter('alle')">
+      <div class="sl">Gesamt</div><div class="sv" id="cnt-alle">0</div>
+      <div class="ss">alle Aufträge</div>
+    </div>
+    <div class="sc off" id="sc-offen" onclick="setFilter('offen')">
+      <div class="sl">Offen</div><div class="sv" id="cnt-offen">0</div>
+      <div class="ss">warten auf Bearbeitung</div>
+    </div>
+    <div class="sc rep" id="sc-reparatur" onclick="setFilter('Reparatur')">
+      <div class="sl">In Reparatur</div><div class="sv" id="cnt-rep">0</div>
+      <div class="ss">bei der Näherin</div>
+    </div>
+    <div class="sc erl" id="sc-erledigt" onclick="setFilter('erledigt')">
+      <div class="sl">Erledigt</div><div class="sv" id="cnt-erl">0</div>
+      <div class="ss">abgeschlossen</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="sw">
+      <span class="sico">🔍</span>
+      <input type="text" id="srch" placeholder="Suche nach Artk.-Nr., Kunde, Stall, Deckentyp …" oninput="render()">
+    </div>
+    <div class="fg">
+      <button class="fb on" id="fb-alle"      onclick="setFilter('alle')">Alle</button>
+      <button class="fb"    id="fb-offen"     onclick="setFilter('offen')">Offen</button>
+      <button class="fb"    id="fb-reparatur" onclick="setFilter('Reparatur')">Reparatur</button>
+      <button class="fb"    id="fb-erledigt"  onclick="setFilter('erledigt')">Erledigt</button>
+    </div>
+    <div class="fg">
+      <button class="fb" id="fb-wdi"  onclick="setArtikel('WDI')">WDI</button>
+      <button class="fb" id="fb-wdd"  onclick="setArtikel('WDD')">WDD</button>
+      <button class="fb" id="fb-wddi" onclick="setArtikel('WDDI')">WDDI</button>
+    </div>
+    <button class="btn-add" onclick="openModal()">＋ Neue Decke</button>
+  </div>
+
+  <div class="twrap">
+    <div class="tscroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sortable" onclick="sortBy('eingangsdatum')" id="th-eingangsdatum">Eingang</th>
+          <th class="sortable" onclick="sortBy('artikelNr')" id="th-artikelNr">Artk.-Nr.</th>
+          <th class="sortable" onclick="sortBy('artikel')" id="th-artikel">Artikel</th>
+          <th class="sortable col-hide-m" onclick="sortBy('deckentyp')" id="th-deckentyp">Deckentyp</th>
+          <th class="sortable" onclick="sortBy('kunde')" id="th-kunde">Kunde</th>
+          <th class="sortable col-hide-m" onclick="sortBy('stall')" id="th-stall">Stall / Reitshop</th>
+          <th class="sortable" onclick="sortBy('status')" id="th-status">Status ✱</th>
+          <th class="sortable col-hide-m" onclick="sortBy('repCount')" id="th-repCount">Reparaturen</th>
+          <th class="sortable col-hide-m" onclick="sortBy('rechnung')" id="th-rechnung">Rechnung</th>
+          <th class="col-hide-m">Fotos</th>
+          <th class="sortable col-hide-m" onclick="sortBy('kundenart')" id="th-kundenart">Kundenart</th>
+          <th class="col-hide-m">Bemerkung</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td colspan="13" class="empty">Noch keine Einträge. Klicke auf „+ Neue Decke".</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:right">✱ Status-Badge anklicken für Schnellwechsel · Spaltenköpfe anklicken zum Sortieren</div>
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+<div class="modal" id="modal">
+  <div class="mhdr">
+    <h2 id="mtitle">Neue Decke erfassen</h2>
+    <button class="mclose" onclick="closeModal()">✕</button>
+  </div>
+  <div class="mbody">
+
+    <div class="fsec">
+      <div class="ftit">📋 Stammdaten</div>
+      <div class="fgrid">
+        <div class="ff"><label>Eingangsdatum *</label><input type="date" id="f-dat"></div>
+        <div class="ff"><label>Artikel</label>
+          <select id="f-art">
+            <option value="">— bitte wählen —</option>
+            <option value="WDI">WDI — Waschdecke Imprägniert</option>
+            <option value="WDD">WDD — Waschdecke Doppelt</option>
+            <option value="WDDI">WDDI — Waschdecke Doppelt Imprägniert</option>
+          </select>
+        </div>
+        <div class="ff"><label>Artikelnummer *</label><input type="text" id="f-nr" placeholder="z.B. 123 oder 7878"></div>
+        <div class="ff"><label>Kunde *</label><input type="text" id="f-kd" placeholder="Nachname oder Firmenname"></div>
+        <div class="ff"><label>Stall / Reitshop</label><input type="text" id="f-st" placeholder="z.B. Stall A"></div>
+        <div class="ff"><label>Kundenart</label>
+          <select id="f-ka"><option value="gewerblich">gewerblich</option><option value="privat">privat</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="ftit">🐴 Deckendaten</div>
+      <div class="fgrid">
+        <div class="ff s2"><label>Deckentyp</label>
+          <select id="f-dtype">
+            <option value="">— bitte wählen —</option>
+            <option value="Außendecke / Weidedecke">Außendecke / Weidedecke</option>
+            <option value="Regendecke">Regendecke</option>
+            <option value="Stalldecke">Stalldecke</option>
+            <option value="Abschwitzdecke">Abschwitzdecke</option>
+            <option value="Fliegendecke">Fliegendecke</option>
+            <option value="Thermodecke">Thermodecke</option>
+            <option value="Transportdecke">Transportdecke</option>
+            <option value="Sonstiges">Sonstiges</option>
+          </select>
+        </div>
+        <div class="ff"><label>Größe (cm)</label>
+          <select id="f-groesse">
+            <option value="">—</option>
+            <option>95</option><option>100</option><option>105</option><option>110</option>
+            <option>115</option><option>120</option><option>125</option><option>130</option>
+            <option>135</option><option>140</option><option>145</option><option>150</option>
+            <option>155</option><option>160</option><option>165</option><option>175</option>
+          </select>
+        </div>
+        <div class="ff"><label>Wassersäule (mm)</label>
+          <select id="f-ws">
+            <option value="">—</option>
+            <option value="0">0 — nicht wasserdicht</option>
+            <option value="1300">1.300 — Standard</option>
+            <option value="3000">3.000 — Gut</option>
+            <option value="5000">5.000 — ISO-zertifiziert</option>
+            <option value="10000">10.000 — Premium</option>
+          </select>
+        </div>
+        <div class="ff"><label>Füllgewicht (g/m²)</label>
+          <select id="f-fill">
+            <option value="">—</option>
+            <option value="0">0 — ungefüttert</option>
+            <option value="50">50 g — leicht</option>
+            <option value="100">100 g</option>
+            <option value="150">150 g</option>
+            <option value="200">200 g</option>
+            <option value="300">300 g — warm</option>
+            <option value="400">400 g</option>
+            <option value="450">450 g — sehr warm</option>
+          </select>
+        </div>
+        <div class="ff"><label>Material (Außen)</label>
+          <select id="f-mat-a">
+            <option value="">—</option>
+            <option value="600D Polyester">600D Polyester</option>
+            <option value="1200D Polyester">1200D Polyester (stark)</option>
+            <option value="1800D Polyester">1800D Polyester (extra stark)</option>
+            <option value="Nylon">Nylon</option>
+            <option value="PVC-beschichtet">PVC-beschichtet</option>
+            <option value="Ripstop">Ripstop-Gewebe</option>
+            <option value="Fleece">Fleece</option>
+            <option value="Baumwolle">Baumwolle</option>
+            <option value="Sonstiges">Sonstiges</option>
+          </select>
+        </div>
+        <div class="ff"><label>Zustand bei Annahme</label>
+          <select id="f-zustand">
+            <option value="">—</option>
+            <option value="sauber">sauber / leicht verschmutzt</option>
+            <option value="mittel">mittel verschmutzt</option>
+            <option value="stark">stark verschmutzt</option>
+            <option value="schimmel">Schimmel / Stockflecken</option>
+            <option value="haare">starker Haarbefall</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="ftit">📊 Status &amp; Abrechnung</div>
+      <div class="fgrid g2">
+        <div class="ff"><label>Status *</label>
+          <select id="f-st2">
+            <option value="offen">offen</option>
+            <option value="Reparatur">Reparatur</option>
+            <option value="erledigt">erledigt</option>
+          </select>
+        </div>
+        <div class="ff"><label>Rechnung</label>
+          <select id="f-re">
+            <option value="offen">offen</option>
+            <option value="geschrieben">geschrieben</option>
+            <option value="bezahlt">bezahlt</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="ftit">🔧 Reparatur-Checkliste</div>
+      <div class="rep-grid" id="rep-grid"></div>
+    </div>
+
+    <div class="fsec">
+      <div class="ftit">🗺️ Reparaturstellen — Decken-Schema</div>
+      <div class="bwrap">
+        <div class="bhint">Zone anklicken → als Reparaturstelle markieren (rot). Nochmal klicken → zurücksetzen.</div>
+        <svg id="bsvg" viewBox="0 0 560 245" style="width:100%;max-height:210px;display:block;margin:0 auto">
+          <rect x="40" y="20" width="480" height="200" rx="22" fill="#e8edf2" stroke="#94a3b8" stroke-width="2"/>
+          <ellipse cx="55" cy="80" rx="17" ry="35" fill="white" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="M500,70 Q545,100 502,145" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="70" y="14" font-size="9" fill="#94a3b8" font-family="sans-serif">◀ Vorne (Hals)</text>
+          <text x="430" y="14" font-size="9" fill="#94a3b8" font-family="sans-serif">Hinten (Schweif) ▶</text>
+          <rect class="bzone" id="z-sl" x="48" y="28" width="95" height="90" rx="10" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="95" y="70" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Schulter</text>
+          <text x="95" y="82" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">links</text>
+          <rect class="bzone" id="z-ro" x="153" y="28" width="130" height="90" rx="8" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="218" y="70" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Rücken</text>
+          <text x="218" y="82" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">oben/vorne</text>
+          <rect class="bzone" id="z-rm" x="293" y="28" width="100" height="90" rx="8" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="343" y="70" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Rücken</text>
+          <text x="343" y="82" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Mitte</text>
+          <rect class="bzone" id="z-sr" x="403" y="28" width="115" height="90" rx="10" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="460" y="70" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Kruppe /</text>
+          <text x="460" y="82" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Schulter re.</text>
+          <rect class="bzone" id="z-bg" x="48" y="128" width="95" height="82" rx="10" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="95" y="166" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Bauchgurt /</text>
+          <text x="95" y="178" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Brust</text>
+          <rect class="bzone" id="z-bau" x="153" y="128" width="130" height="82" rx="8" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="218" y="166" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Bauch</text>
+          <text x="218" y="178" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">links/vorne</text>
+          <rect class="bzone" id="z-bar" x="293" y="128" width="100" height="82" rx="8" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="343" y="166" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Bauch</text>
+          <text x="343" y="178" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">rechts/hinten</text>
+          <rect class="bzone" id="z-sw" x="403" y="128" width="115" height="82" rx="10" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="460" y="166" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Schweifriemen /</text>
+          <text x="460" y="178" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Hinterpartie</text>
+          <rect class="bzone" id="z-la" x="48" y="215" width="120" height="22" rx="5" fill="#dde3ec" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="108" y="230" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Verschluss / Lasche</text>
+          <rect class="bzone" id="z-bl" x="178" y="215" width="204" height="22" rx="5" fill="#dde3ec" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="280" y="230" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Beinschlaufen</text>
+          <rect class="bzone" id="z-swr" x="392" y="215" width="126" height="22" rx="5" fill="#dde3ec" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="455" y="230" text-anchor="middle" font-size="9" fill="#475569" pointer-events="none" font-family="sans-serif">Schweifriemen-Riegel</text>
+        </svg>
+        <div class="bleg">
+          <div class="bli"><div class="bld" style="background:#cbd5e1;border:1px solid #94a3b8"></div><span>kein Schaden</span></div>
+          <div class="bli"><div class="bld" style="background:#fca5a5;border:1px solid #dc2626"></div><span>Reparaturstelle markiert</span></div>
+        </div>
+        <button type="button" class="bclear" onclick="clearZones()">Alle Markierungen zurücksetzen</button>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="ftit">📷 Reparaturfotos</div>
+      <div class="uzone" id="udz" onclick="document.getElementById('ufi').click()"
+           ondragover="dov(event)" ondragleave="dlv(event)" ondrop="ddp(event)">
+        <div style="font-size:28px">📎</div>
+        <strong>Foto hochladen oder hierher ziehen</strong>
+        <p>JPG, PNG, WEBP — beliebig viele — max. 10 MB pro Datei</p>
+      </div>
+      <input type="file" id="ufi" accept="image/*" multiple style="display:none" onchange="onFile(event)">
+      <div class="uprev" id="uprev"></div>
+    </div>
+
+    <div class="fsec">
+      <div class="ftit">📝 Bemerkung</div>
+      <div class="fgrid g1">
+        <div class="ff"><label>Interne Bemerkung</label>
+          <textarea id="f-bem" rows="3" placeholder="Zusätzliche Hinweise, spezielle Kundenwünsche, Abholtermin …"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="mftr">
+    <button class="btn-sec" onclick="closeModal()">Abbrechen</button>
+    <button class="btn-sav" onclick="save()">💾 Speichern</button>
+  </div>
+</div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="lbClose()">
+  <button class="lbc" onclick="lbClose()">✕</button>
+  <img id="lbimg" src="" alt="">
+  <div class="lbnav" onclick="event.stopPropagation()">
+    <button class="lbn" onclick="lbNav(-1)">◀</button>
+    <span class="lbcnt" id="lbcnt"></span>
+    <button class="lbn" onclick="lbNav(1)">▶</button>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="cdlg" id="cdlg">
+  <div class="cdlg-box">
+    <h3>Eintrag löschen?</h3>
+    <p id="cdlg-msg">Soll dieser Eintrag wirklich gelöscht werden?</p>
+    <div class="cdlg-btns">
+      <button class="btn-sec" onclick="cdlgCancel()">Abbrechen</button>
+      <button class="btn-danger" onclick="cdlgConfirm()">Löschen</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── CONSTANTS ────────────────────────────────────────────────
+const SK = 'wfgransee-v3';
+
+const ZONE_LABELS = {
+  'z-sl':'Schulter links','z-ro':'Rücken oben/vorne','z-rm':'Rücken Mitte',
+  'z-sr':'Kruppe / Schulter re.','z-bg':'Bauchgurt / Brust',
+  'z-bau':'Bauch links/vorne','z-bar':'Bauch rechts/hinten',
+  'z-sw':'Schweifriemen / Hinterpartie','z-la':'Verschluss / Lasche',
+  'z-bl':'Beinschlaufen','z-swr':'Schweifriemen-Riegel'
+};
+
+const STATUS_CYCLE = {offen:'Reparatur', Reparatur:'erledigt', erledigt:'offen'};
+const STATUS_ORDER = {offen:0, Reparatur:1, erledigt:2};
+const RE_ORDER     = {offen:0, geschrieben:1, bezahlt:2};
+
+const REPAIR_CATS = [
+  {id:'verschleiss', label:'Verschleiß & Verschlüsse', items:[
+    {id:'klett-brust',   label:'Klettverschluss Brust'},
+    {id:'klett-hals',    label:'Klettverschluss Hals'},
+    {id:'klett-sonst',   label:'Klettverschluss sonstig'},
+    {id:'schnalle',      label:'Schnalle / Karabiner'},
+    {id:'druckknopf',    label:'Druckknopf'},
+  ]},
+  {id:'gurte', label:'Gurte & Befestigungen', items:[
+    {id:'bauchgurt-riss', label:'Bauchgurt gerissen'},
+    {id:'bauchgurt-neu',  label:'Bauchgurt erneuern'},
+    {id:'kreuzgurt',      label:'Kreuzgurt / Kreuzbegurtung'},
+    {id:'beinschlaufen',  label:'Beinschlaufen'},
+    {id:'strippen',       label:'Strippen / Riemen'},
+    {id:'halsteil',       label:'Halsteil / Brustgurt'},
+  ]},
+  {id:'material', label:'Nähte & Material', items:[
+    {id:'naht',       label:'Naht aufgeplatzt'},
+    {id:'riss-klein', label:'Riss / Loch klein (<5 cm)'},
+    {id:'riss-gross', label:'Riss / Loch groß (>5 cm)'},
+    {id:'patchwork',  label:'Patchwork / Flicken'},
+    {id:'reflektor',  label:'Reflektorstreifen erneuern'},
+    {id:'saum',       label:'Saum / Randverarbeitung'},
+  ]},
+  {id:'service', label:'Service', items:[
+    {id:'impraegnierung', label:'Imprägnierung erneuern'},
+    {id:'extra-reinigung', label:'Extra Reinigung (stark verschmutzt)'},
+    {id:'sonstiges',      label:'Sonstiges (siehe Bemerkung)'},
+  ]}
+];
+
+// Flattened map for label lookup
+const REPAIR_LABEL = {};
+REPAIR_CATS.forEach(c => c.items.forEach(i => { REPAIR_LABEL[i.id] = i.label; }));
+
+const DEMO = [
+  {id:'d1',eingangsdatum:'2026-04-02',artikel:'WDI',artikelNr:'123',kunde:'Müller',stall:'Stall B',kundenart:'gewerblich',status:'erledigt',rechnung:'geschrieben',deckentyp:'Außendecke / Weidedecke',groesse:'135',wassersaeule:'5000',fuellgewicht:'300',materialAussen:'600D Polyester',zustand:'sauber',reparaturen:[],material:'',bemerkung:'',images:[],zones:[],createdAt:'2026-04-02T08:00:00Z',updatedAt:'2026-04-02T08:00:00Z'},
+  {id:'d2',eingangsdatum:'2026-04-02',artikel:'WDD',artikelNr:'456',kunde:'Müller',stall:'Stall B',kundenart:'gewerblich',status:'offen',rechnung:'offen',deckentyp:'Regendecke',groesse:'140',wassersaeule:'3000',fuellgewicht:'0',materialAussen:'1200D Polyester',zustand:'mittel',reparaturen:[],material:'',bemerkung:'',images:[],zones:[],createdAt:'2026-04-02T08:05:00Z',updatedAt:'2026-04-02T08:05:00Z'},
+  {id:'d3',eingangsdatum:'2026-04-02',artikel:'WDDI',artikelNr:'575',kunde:'Maier',stall:'Stall B',kundenart:'gewerblich',status:'offen',rechnung:'offen',deckentyp:'Stalldecke',groesse:'130',wassersaeule:'',fuellgewicht:'150',materialAussen:'',zustand:'stark',reparaturen:[],material:'',bemerkung:'',images:[],zones:[],createdAt:'2026-04-02T08:10:00Z',updatedAt:'2026-04-02T08:10:00Z'},
+  {id:'d4',eingangsdatum:'2026-03-31',artikel:'WDDI',artikelNr:'789',kunde:'Muster',stall:'Stall A',kundenart:'gewerblich',status:'Reparatur',rechnung:'offen',deckentyp:'Außendecke / Weidedecke',groesse:'145',wassersaeule:'5000',fuellgewicht:'400',materialAussen:'600D Polyester',zustand:'stark',reparaturen:['klett-brust','bauchgurt-riss','naht','impraegnierung'],material:'Klett, Bauchgurt, Naht · 45 Min',bemerkung:'Dringend, Kunde kommt Freitag',images:[],zones:['z-la','z-bg'],createdAt:'2026-03-31T09:00:00Z',updatedAt:'2026-03-31T09:00:00Z'},
+  {id:'d5',eingangsdatum:'2026-04-01',artikel:'WDD',artikelNr:'087',kunde:'Bernd',stall:'Stall C',kundenart:'gewerblich',status:'erledigt',rechnung:'bezahlt',deckentyp:'Abschwitzdecke',groesse:'125',wassersaeule:'',fuellgewicht:'0',materialAussen:'Fleece',zustand:'sauber',reparaturen:['schnalle'],material:'',bemerkung:'',images:[],zones:[],createdAt:'2026-04-01T10:00:00Z',updatedAt:'2026-04-01T10:00:00Z'},
+  {id:'d6',eingangsdatum:'2026-04-23',artikel:'WDI',artikelNr:'999',kunde:'Hopf',stall:'Stall B',kundenart:'gewerblich',status:'offen',rechnung:'offen',deckentyp:'',groesse:'',wassersaeule:'',fuellgewicht:'',materialAussen:'',zustand:'',reparaturen:[],material:'',bemerkung:'',images:[],zones:[],createdAt:'2026-04-23T11:00:00Z',updatedAt:'2026-04-23T11:00:00Z'},
+  {id:'d7',eingangsdatum:'2026-04-23',artikel:'WDDI',artikelNr:'233445',kunde:'Siegfried',stall:'Stall A',kundenart:'gewerblich',status:'offen',rechnung:'offen',deckentyp:'Regendecke',groesse:'155',wassersaeule:'10000',fuellgewicht:'',materialAussen:'1800D Polyester',zustand:'haare',reparaturen:['beinschlaufen','strippen','riss-klein'],material:'',bemerkung:'',images:[],zones:['z-bl','z-swr'],createdAt:'2026-04-23T11:05:00Z',updatedAt:'2026-04-23T11:05:00Z'},
+  {id:'d8',eingangsdatum:'2026-04-23',artikel:'',artikelNr:'7878',kunde:'Holger',stall:'',kundenart:'gewerblich',status:'offen',rechnung:'offen',deckentyp:'',groesse:'',wassersaeule:'',fuellgewicht:'',materialAussen:'',zustand:'',reparaturen:[],material:'',bemerkung:'Ersterfassung unvollständig',images:[],zones:[],createdAt:'2026-04-23T11:10:00Z',updatedAt:'2026-04-23T11:10:00Z'}
+];
+
+// ─── STATE ─────────────────────────────────────────────────────
+let DB = load();
+let editId = null;
+let tempImgs = [];
+let tempZones = [];
+let filterSt  = 'alle';
+let filterArt = null;
+let sortCol   = 'eingangsdatum';
+let sortDir   = 'desc';
+let lbImgs = [], lbIdx = 0;
+let deleteTarget = null;
+
+// ─── STORAGE ──────────────────────────────────────────────────
+function migrate(r) {
+  // Upgrade v2 records: add missing new fields
+  if (!r.reparaturen) r.reparaturen = [];
+  if (!r.deckentyp)   r.deckentyp   = '';
+  if (!r.groesse)     r.groesse     = '';
+  if (!r.wassersaeule) r.wassersaeule = '';
+  if (!r.fuellgewicht) r.fuellgewicht = '';
+  if (!r.materialAussen) r.materialAussen = '';
+  if (!r.zustand)     r.zustand     = '';
+  return r;
+}
+function load() {
+  try {
+    // Try v3 first
+    let r = localStorage.getItem(SK);
+    if (r) return JSON.parse(r).map(migrate);
+    // Try v2 migration
+    r = localStorage.getItem('wfgransee-v2');
+    if (r) { const d = JSON.parse(r).map(migrate); persist(d); return d; }
+    return DEMO.map(migrate);
+  } catch { return DEMO.map(migrate); }
+}
+function persist(data) {
+  data = data || DB;
+  try { localStorage.setItem(SK, JSON.stringify(data)); }
+  catch(e) { toast('Speicher voll — Fotos komprimieren oder löschen', 'err'); }
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+// ─── INIT ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const n = new Date();
+  document.getElementById('hdate').innerHTML =
+    n.toLocaleDateString('de-DE',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) +
+    '<br>' + n.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) + ' Uhr';
+  document.getElementById('f-dat').value = isoDate(new Date());
+  document.querySelectorAll('.bzone').forEach(z => z.addEventListener('click', () => toggleZone(z)));
+  buildRepairGrid();
+  render();
+});
+
+// ─── REPAIR GRID ──────────────────────────────────────────────
+function buildRepairGrid() {
+  const grid = document.getElementById('rep-grid');
+  grid.innerHTML = REPAIR_CATS.map(cat => `
+    <div class="rep-cat">
+      <div class="rep-cat-hdr">
+        <span class="rep-cat-title">${esc(cat.label)}</span>
+        <span class="rep-cat-cnt" id="rc-${cat.id}">0</span>
+      </div>
+      ${cat.items.map(item => `
+        <div class="rep-item">
+          <input type="checkbox" id="ri-${item.id}">
+          <label for="ri-${item.id}">${esc(item.label)}</label>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+let tempReps = [];
+
+function updateRepCounts() {
+  REPAIR_CATS.forEach(cat => {
+    const cnt = cat.items.filter(i => tempReps.includes(i.id)).length;
+    const el = document.getElementById('rc-' + cat.id);
+    if (el) {
+      el.textContent = cnt;
+      el.classList.toggle('vis', cnt > 0);
+    }
+  });
+}
+
+function syncRepairUI() {
+  REPAIR_CATS.forEach(cat => {
+    cat.items.forEach(item => {
+      const cb = document.getElementById('ri-' + item.id);
+      if (cb) cb.checked = tempReps.includes(item.id);
+    });
+  });
+  updateRepCounts();
+}
+
+function setRepairFromCheckbox(id, checked) {
+  const ri = tempReps.indexOf(id);
+  if (checked && ri === -1) tempReps.push(id);
+  if (!checked && ri !== -1) tempReps.splice(ri, 1);
+  updateRepCounts();
+}
+
+// Re-bind checkboxes after buildRepairGrid
+document.addEventListener('DOMContentLoaded', () => {
+  // Re-bind after grid is built
+  const grid = document.getElementById('rep-grid');
+  grid.addEventListener('change', e => {
+    if (e.target.type === 'checkbox') {
+      const id = e.target.id.replace('ri-', '');
+      setRepairFromCheckbox(id, e.target.checked);
+    }
+  });
+});
+
+// ─── DATE HELPERS ─────────────────────────────────────────────
+function isoDate(d) {
+  if (!d) return '';
+  if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d)) return d.slice(0,10);
+  const dt = new Date(d); return isNaN(dt) ? '' : dt.toISOString().slice(0,10);
+}
+function fmtDate(d) {
+  if (!d) return '—'; const dt = new Date(d); if (isNaN(dt)) return d;
+  return dt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+function isToday(d) { return isoDate(new Date()) === isoDate(d); }
+
+// ─── ESCAPE ───────────────────────────────────────────────────
+function esc(s) {
+  return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── STATS ────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('cnt-alle').textContent  = DB.length;
+  document.getElementById('cnt-offen').textContent = DB.filter(r=>r.status==='offen').length;
+  document.getElementById('cnt-rep').textContent   = DB.filter(r=>r.status==='Reparatur').length;
+  document.getElementById('cnt-erl').textContent   = DB.filter(r=>r.status==='erledigt').length;
+}
+
+// ─── FILTER / SORT ────────────────────────────────────────────
+function setFilter(f) {
+  filterSt = f;
+  document.querySelectorAll('[id^="fb-"]').forEach(b => b.classList.remove('on'));
+  const btn = document.getElementById('fb-' + f.toLowerCase());
+  if (btn) btn.classList.add('on');
+  document.querySelectorAll('[id^="sc-"]').forEach(c => c.classList.remove('active'));
+  const card = document.getElementById('sc-' + f.toLowerCase());
+  if (card) card.classList.add('active');
+  render();
+}
+
+function setArtikel(a) {
+  filterArt = filterArt === a ? null : a;
+  ['wdi','wdd','wddi'].forEach(k =>
+    document.getElementById('fb-'+k).classList.toggle('on', k === (filterArt||'').toLowerCase()));
+  render();
+}
+
+function sortBy(col) {
+  sortDir = (sortCol === col && sortDir === 'asc') ? 'desc' : 'asc';
+  sortCol = col;
+  document.querySelectorAll('[id^="th-"]').forEach(t => t.classList.remove('sa','sd'));
+  const th = document.getElementById('th-' + col);
+  if (th) th.classList.add(sortDir === 'asc' ? 'sa' : 'sd');
+  render();
+}
+
+function repCount(r) { return (r.reparaturen||[]).length + (r.zones||[]).length; }
+
+function filtered() {
+  const q = document.getElementById('srch').value.trim().toLowerCase();
+  let rows = DB.filter(r => {
+    if (filterSt !== 'alle' && r.status !== filterSt) return false;
+    if (filterArt && r.artikel !== filterArt) return false;
+    if (q) {
+      const hay = [r.artikelNr, r.kunde, r.stall, r.material, r.bemerkung,
+                   r.deckentyp, r.materialAussen,
+                   (r.reparaturen||[]).map(id => REPAIR_LABEL[id]||id).join(' ')
+                  ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  rows.sort((a,b) => {
+    let av, bv;
+    switch(sortCol) {
+      case 'status':    av = STATUS_ORDER[a.status]??0; bv = STATUS_ORDER[b.status]??0; break;
+      case 'rechnung':  av = RE_ORDER[a.rechnung]??0;   bv = RE_ORDER[b.rechnung]??0;   break;
+      case 'repCount':  av = repCount(a); bv = repCount(b); break;
+      default:
+        av = a[sortCol]??''; bv = b[sortCol]??'';
+        if (sortCol==='eingangsdatum') { av=new Date(av); bv=new Date(bv); }
+    }
+    if (av<bv) return sortDir==='asc'?-1:1;
+    if (av>bv) return sortDir==='asc'?1:-1;
+    return 0;
+  });
+  return rows;
+}
+
+// ─── RENDER TABLE ─────────────────────────────────────────────
+function render() {
+  updateStats();
+  const rows = filtered();
+  const tb = document.getElementById('tbody');
+  if (!rows.length) {
+    tb.innerHTML = `<tr><td colspan="13" class="empty">Keine Einträge gefunden.</td></tr>`;
+    return;
+  }
+  tb.innerHTML = rows.map(r => {
+    const art = r.artikel
+      ? `<span class="badge b-${r.artikel.toLowerCase()}">${esc(r.artikel)}</span>`
+      : '<span style="color:#94a3b8;font-size:12px;">—</span>';
+    const ka  = r.kundenart
+      ? `<span class="badge b-${r.kundenart.toLowerCase()}">${esc(r.kundenart)}</span>` : '—';
+    const hBadge = isToday(r.eingangsdatum) ? `&nbsp;<span class="badge b-heute">HEUTE</span>` : '';
+    const dtype = r.deckentyp ? `<span class="b-type">${esc(r.deckentyp)}</span>` : '<span style="color:#94a3b8;font-size:11px;">—</span>';
+
+    let reHtml;
+    if (r.rechnung==='bezahlt')      reHtml = `<span style="color:#16a34a;font-weight:700;font-size:12px;">✓ bezahlt</span>`;
+    else if (r.rechnung==='geschrieben') reHtml = `<span style="color:#d97706;font-size:12px;">geschrieben</span>`;
+    else reHtml = `<span style="color:#94a3b8;font-size:12px;">offen</span>`;
+
+    let imgHtml = `<div class="tph">📷</div>`;
+    if (r.images && r.images.length > 0) {
+      imgHtml = `<img class="thumb" src="${r.images[0]}" onclick="lbOpen(event,'${r.id}',0)" title="${r.images.length} Foto(s)">
+        <div class="img-count">${r.images.length > 1 ? r.images.length+' Fotos' : '1 Foto'}</div>`;
+    }
+
+    // Repairs column
+    const reps = r.reparaturen || [];
+    const hasZones = r.zones && r.zones.length > 0;
+    let repHtml = '<span style="color:#94a3b8;font-size:11px;">—</span>';
+    if (reps.length > 0 || hasZones) {
+      const repNames = reps.slice(0,2).map(id => REPAIR_LABEL[id]||id);
+      const moreReps = reps.length > 2 ? ` +${reps.length-2}` : '';
+      const zonePart = hasZones ? r.zones.map(z=>`<span class="zdot" title="${esc(ZONE_LABELS[z]||z)}"></span>`).join(''): '';
+      repHtml = `<span class="b-rep">${reps.length + (hasZones ? ' (' + r.zones.length + ' Zonen)' : '')}</span>` +
+        (zonePart ? `<div style="margin-top:3px">${zonePart}</div>` : '') +
+        (repNames.length ? `<div style="font-size:10px;color:var(--s-rep);margin-top:2px;line-height:1.4">${esc(repNames.join(', '))}${esc(moreReps)}</div>` : '');
+    }
+
+    const sClass = r.status==='offen' ? 'b-offen' : r.status==='erledigt' ? 'b-erledigt' : 'b-reparatur';
+    const statusHtml = `<div class="status-cell" id="sc${r.id}">
+      <span class="badge ${sClass}" onclick="cycleStatus(event,'${r.id}')" title="Klicken: Status ändern">${esc(r.status)}</span>
+    </div>`;
+
+    return `<tr onclick="openModal('${r.id}')">
+      <td>${fmtDate(r.eingangsdatum)}${hBadge}</td>
+      <td><strong style="font-size:13px">${esc(r.artikelNr)}</strong></td>
+      <td>${art}</td>
+      <td class="col-hide-m">${dtype}</td>
+      <td>${esc(r.kunde)}</td>
+      <td class="col-hide-m">${esc(r.stall||'—')}</td>
+      <td onclick="event.stopPropagation()">${statusHtml}</td>
+      <td class="col-hide-m">${repHtml}</td>
+      <td class="col-hide-m">${reHtml}</td>
+      <td class="col-hide-m" onclick="event.stopPropagation()">${imgHtml}</td>
+      <td class="col-hide-m">${ka}</td>
+      <td class="col-hide-m"><div style="max-width:140px;font-size:11px;color:var(--muted)">${esc(r.bemerkung||'—')}</div></td>
+      <td onclick="event.stopPropagation()">
+        <div class="acts">
+          <button class="bi ed" onclick="openModal('${r.id}')" title="Bearbeiten">✏️</button>
+          <button class="bi dl" onclick="askDelete('${r.id}')" title="Löschen">🗑</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ─── CYCLE STATUS ─────────────────────────────────────────────
+function cycleStatus(e, id) {
+  e.stopPropagation();
+  const row = DB.find(r => r.id === id);
+  if (!row) return;
+  row.status = STATUS_CYCLE[row.status] || 'offen';
+  row.updatedAt = new Date().toISOString();
+  persist();
+  render();
+  toast(`Status → ${row.status}`, 'ok');
+}
+
+// ─── MODAL ────────────────────────────────────────────────────
+function openModal(id) {
+  editId = id || null;
+  tempImgs = []; tempZones = []; tempReps = [];
+  document.getElementById('uprev').innerHTML = '';
+  clearZones();
+
+  if (id) {
+    const r = DB.find(x => x.id === id);
+    if (!r) return;
+    document.getElementById('mtitle').textContent = `Bearbeiten — Nr. ${r.artikelNr} · ${r.kunde}`;
+    document.getElementById('f-dat').value  = isoDate(r.eingangsdatum);
+    document.getElementById('f-art').value  = r.artikel || '';
+    document.getElementById('f-nr').value   = r.artikelNr || '';
+    document.getElementById('f-kd').value   = r.kunde || '';
+    document.getElementById('f-st').value   = r.stall || '';
+    document.getElementById('f-ka').value   = r.kundenart || 'gewerblich';
+    document.getElementById('f-dtype').value = r.deckentyp || '';
+    document.getElementById('f-groesse').value = r.groesse || '';
+    document.getElementById('f-ws').value   = r.wassersaeule || '';
+    document.getElementById('f-fill').value = r.fuellgewicht || '';
+    document.getElementById('f-mat-a').value = r.materialAussen || '';
+    document.getElementById('f-zustand').value = r.zustand || '';
+    document.getElementById('f-st2').value  = r.status || 'offen';
+    document.getElementById('f-re').value   = r.rechnung || 'offen';
+    document.getElementById('f-bem').value  = r.bemerkung || '';
+    tempImgs  = r.images  ? [...r.images]  : [];
+    tempZones = r.zones   ? [...r.zones]   : [];
+    tempReps  = r.reparaturen ? [...r.reparaturen] : [];
+    renderPrev();
+    tempZones.forEach(zid => { const el=document.getElementById(zid); if(el) el.classList.add('mk'); });
+  } else {
+    document.getElementById('mtitle').textContent = 'Neue Decke erfassen';
+    document.getElementById('f-dat').value  = isoDate(new Date());
+    ['f-art','f-nr','f-kd','f-st','f-bem'].forEach(id => document.getElementById(id).value='');
+    ['f-dtype','f-groesse','f-ws','f-fill','f-mat-a','f-zustand'].forEach(id => document.getElementById(id).value='');
+    document.getElementById('f-ka').value   = 'gewerblich';
+    document.getElementById('f-st2').value  = 'offen';
+    document.getElementById('f-re').value   = 'offen';
+  }
+
+  syncRepairUI();
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('f-nr').focus();
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  editId = null; tempImgs = []; tempZones = []; tempReps = [];
+  clearZones();
+}
+
+function overlayClick(e) { if (e.target === document.getElementById('overlay')) closeModal(); }
+
+// ─── SAVE ─────────────────────────────────────────────────────
+function save() {
+  const dat = document.getElementById('f-dat').value;
+  const nr  = document.getElementById('f-nr').value.trim();
+  const kd  = document.getElementById('f-kd').value.trim();
+  if (!dat || !nr || !kd) { toast('Pflichtfelder: Datum, Artikelnummer, Kunde', 'err'); return; }
+
+  const entry = {
+    id:            editId || uid(),
+    eingangsdatum: dat,
+    artikel:       document.getElementById('f-art').value,
+    artikelNr:     nr,
+    kunde:         kd,
+    stall:         document.getElementById('f-st').value.trim(),
+    kundenart:     document.getElementById('f-ka').value,
+    deckentyp:     document.getElementById('f-dtype').value,
+    groesse:       document.getElementById('f-groesse').value,
+    wassersaeule:  document.getElementById('f-ws').value,
+    fuellgewicht:  document.getElementById('f-fill').value,
+    materialAussen: document.getElementById('f-mat-a').value,
+    zustand:       document.getElementById('f-zustand').value,
+    status:        document.getElementById('f-st2').value,
+    rechnung:      document.getElementById('f-re').value,
+    reparaturen:   [...tempReps],
+    material:      '',
+    bemerkung:     document.getElementById('f-bem').value.trim(),
+    images:        [...tempImgs],
+    zones:         [...tempZones],
+    updatedAt:     new Date().toISOString(),
+  };
+
+  if (editId) {
+    const i = DB.findIndex(r => r.id === editId);
+    if (i !== -1) { entry.createdAt = DB[i].createdAt; DB[i] = entry; }
+  } else {
+    entry.createdAt = new Date().toISOString();
+    DB.unshift(entry);
+  }
+
+  persist(); closeModal(); render();
+  toast(editId ? '✓ Eintrag gespeichert' : '✓ Neue Decke erfasst', 'ok');
+}
+
+// ─── DELETE ───────────────────────────────────────────────────
+function askDelete(id) {
+  deleteTarget = id;
+  const r = DB.find(x => x.id === id);
+  document.getElementById('cdlg-msg').textContent =
+    r ? `Decke Nr. ${r.artikelNr} (${r.kunde}) wirklich löschen?` : 'Eintrag löschen?';
+  document.getElementById('cdlg').classList.add('open');
+}
+function cdlgCancel()  { document.getElementById('cdlg').classList.remove('open'); deleteTarget = null; }
+function cdlgConfirm() {
+  if (!deleteTarget) return;
+  DB = DB.filter(r => r.id !== deleteTarget);
+  persist(); render();
+  document.getElementById('cdlg').classList.remove('open');
+  deleteTarget = null;
+  toast('Eintrag gelöscht', 'inf');
+}
+
+// ─── ZONES ────────────────────────────────────────────────────
+function toggleZone(el) {
+  const id = el.id, idx = tempZones.indexOf(id);
+  if (idx === -1) { tempZones.push(id); el.classList.add('mk'); }
+  else            { tempZones.splice(idx,1); el.classList.remove('mk'); }
+}
+function clearZones() {
+  tempZones = [];
+  document.querySelectorAll('.bzone').forEach(z => z.classList.remove('mk'));
+}
+
+// ─── FILE UPLOAD ──────────────────────────────────────────────
+function onFile(e) { processFiles([...e.target.files]); e.target.value=''; }
+function dov(e) { e.preventDefault(); document.getElementById('udz').classList.add('dv'); }
+function dlv()  { document.getElementById('udz').classList.remove('dv'); }
+function ddp(e) { e.preventDefault(); dlv(); processFiles([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'))); }
+
+function processFiles(files) {
+  files.forEach(f => {
+    if (f.size > 10*1024*1024) { toast(`Datei zu groß: ${f.name}`, 'err'); return; }
+    const rd = new FileReader();
+    rd.onload = e2 => compress(e2.target.result, 1100, .78, c => { tempImgs.push(c); renderPrev(); });
+    rd.readAsDataURL(f);
+  });
+}
+
+function compress(src, maxW, q, cb) {
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    let w=img.width, h=img.height;
+    if (w>maxW) { h=Math.round(h*maxW/w); w=maxW; }
+    c.width=w; c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    cb(c.toDataURL('image/jpeg',q));
+  };
+  img.src = src;
+}
+
+function renderPrev() {
+  document.getElementById('uprev').innerHTML = tempImgs.map((s,i) => `
+    <div class="upi">
+      <img src="${s}" alt="Foto ${i+1}" onclick="lbOpenDirect(${i})" title="Vergrößern">
+      <button class="rmi" onclick="rmImg(${i})" title="Entfernen">✕</button>
+    </div>`).join('');
+}
+function rmImg(i) { tempImgs.splice(i,1); renderPrev(); }
+function lbOpenDirect(i) { lbImgs=tempImgs; lbIdx=i; lbShow(); }
+
+// ─── LIGHTBOX ─────────────────────────────────────────────────
+function lbOpen(e, rowId, idx) {
+  e.stopPropagation();
+  const r = DB.find(x => x.id === rowId);
+  if (!r || !r.images || !r.images.length) return;
+  lbImgs = r.images; lbIdx = idx; lbShow();
+}
+function lbShow() {
+  document.getElementById('lbimg').src = lbImgs[lbIdx];
+  document.getElementById('lbcnt').textContent = lbImgs.length > 1 ? `${lbIdx+1} / ${lbImgs.length}` : '';
+  document.getElementById('lb').classList.add('open');
+}
+function lbNav(d) { lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length; lbShow(); }
+function lbClose() { document.getElementById('lb').classList.remove('open'); }
+
+// ─── KEYBOARD ─────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') { lbClose(); closeModal(); cdlgCancel(); }
+  if (document.getElementById('lb').classList.contains('open')) {
+    if (e.key==='ArrowRight') lbNav(1);
+    if (e.key==='ArrowLeft')  lbNav(-1);
+  }
+});
+
+// ─── TOAST ────────────────────────────────────────────────────
+let tTimer;
+function toast(msg, type='ok') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast ${type} show`;
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => t.classList.remove('show'), 3400);
+}
+</script>
+</body>
+</html>
